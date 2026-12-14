@@ -1,12 +1,26 @@
-# React + Vite
+# Food ordering · React frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Browse nearby shops, add items to a cart, check out and track an order. Shop owners can update their storefront and menu in the same React application.
 
-Currently, two official plugins are available:
+[Backend repository](https://github.com/iamzaidakbar/food-ordering-app-backend) · [App entry point](src/App.jsx) · [State management](src/redux)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Follow an order through the UI
 
-## Expanding the ESLint configuration
+| Step | Where to look | What happens |
+| --- | --- | --- |
+| Discover | [Data hooks](src/hooks) | The client fetches shops and items for the selected city. |
+| Purchase | [Cart](src/pages/CartPage.jsx) and [checkout](src/pages/CheckOut.jsx) | The customer reviews the basket and submits the order. |
+| Track | [Order tracking](src/pages/TrackOrderPage.jsx) | The tracking view works with the location updates sent through Socket.IO. |
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Local development
+
+Start the backend on port **8000**. Its default port is 5000, but the client uses `http://localhost:8000` in [App.jsx](src/App.jsx).
+
+```sh
+npm install
+npm run dev -- --port 5173 --strictPort
+```
+
+Open http://localhost:5173. The API and Socket.IO server both expect this origin. If Vite selects another port, update the allowed origins in the backend before testing.
+
+Run `npm run lint` for ESLint and `npm run build` for a production bundle.
